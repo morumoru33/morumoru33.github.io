@@ -155,6 +155,48 @@
     color: var(--ink-soft); font-weight: 700; letter-spacing: 0.15em;
   }
 
+  /* ギャラリーのタップ */
+  .hint { text-align: center; margin: -20px 0 24px; font-size: 14px; color: var(--ink-soft); }
+  .g-item:not(.empty) { cursor: pointer; transition: transform 0.15s; }
+  .g-item:not(.empty):hover { transform: translateY(-4px); }
+
+  /* 写真ビューア */
+  .viewer {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(58, 53, 80, 0.85);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .viewer.open { display: flex; }
+  .viewer-box {
+    background: var(--white); border-radius: 28px; padding: 20px;
+    max-width: 720px; width: 100%; text-align: center; position: relative;
+  }
+  .viewer-box img {
+    width: 100%; max-height: 70vh; object-fit: contain; border-radius: 18px;
+    background: var(--pink-soft);
+  }
+  .viewer-title { margin: 12px 0 4px; font-weight: 700; font-size: 20px; }
+  .viewer-count { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .viewer-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px; border-radius: 50%; border: none;
+    background: var(--pink); color: var(--ink); font-size: 24px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 3px 0 var(--pink-deep);
+  }
+  .viewer-btn.prev { left: -12px; }
+  .viewer-btn.next { right: -12px; background: var(--blue); box-shadow: 0 3px 0 var(--blue-deep); }
+  .viewer-btn[hidden] { display: none; }
+  .viewer-close {
+    position: absolute; top: -14px; right: -14px;
+    width: 44px; height: 44px; border-radius: 50%; border: none;
+    background: var(--white); color: var(--ink); font-size: 22px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .dots { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+  .dots span.on { background: var(--pink-deep); }
+
   /* 制作過程 */
   .steps {
     list-style: none; padding: 0; margin: 0 0 24px;
@@ -296,7 +338,7 @@
 
     <div class="chara">
       <h3>Mimi Twins</h3>
-      <p class="sub">COMING SOON｜新作キャラクター</p>
+      <p class="sub">新作キャラクター｜2026年発売</p>
       <p>猫耳とウサ耳が生えた、双子のメイド「シエル」とナース「ノエル」。粘土の手作り原型から一転し、3Dモデリングによる複雑な造形のソフビに挑戦しています。</p>
     </div>
   </div>
@@ -307,35 +349,37 @@
     <h2>作品ギャラリー</h2>
     <p class="h2-en">GALLERY</p>
     <!--
-      画像の追加方法：
-      1. 画像を gallery1.jpg, gallery2.jpg … の名前でリポジトリにアップロードする
-      2. 下の figcaption の文字を作品名に書き換える
-      3. 増やすときは <figure> 〜 </figure> の4行をコピーして、番号を変える
-      画像がまだないところは「COMING SOON」と表示されます。
+      ■ ギャラリーの画像の追加方法
+      ・一覧に出る1枚目：gallery1.png 〜 gallery6.png（今あるファイル）
+      ・タップしたときに見られる追加の写真：data-photos に書いた名前でアップロードする
+        例）カヌレ神なら canele2.png, canele3.png, canele4.png …
+        アップロードしていない名前は自動でとばされるので、そのままで大丈夫です。
+      ・写真を増やしたいときは、data-photos の中に名前をスペース区切りで書き足す
     -->
+    <p class="hint">写真をタップすると、ほかの写真も見られます</p>
     <div class="gallery">
-      <figure class="g-item">
+      <figure class="g-item" data-photos="canele2.png canele3.png canele4.png canele5.png">
         <img src="gallery1.png" alt="カヌレ神のソフビ。茶色いカヌレの体に、横目の大きな目と短い足" onerror="this.parentElement.classList.add('empty')">
         <figcaption>カヌレ神</figcaption>
       </figure>
-      <figure class="g-item">
+      <figure class="g-item" data-photos="cupcake2.png cupcake3.png cupcake4.png cupcake5.png">
         <img src="gallery2.png" alt="カップケーキ神のソフビ。ピンクのアイシングがかかったカップケーキの体" onerror="this.parentElement.classList.add('empty')">
         <figcaption>カップケーキ神</figcaption>
       </figure>
-      <figure class="g-item">
+      <figure class="g-item" data-photos="purin2.png purin3.png purin4.png purin5.png">
         <img src="gallery3.png" alt="プリン神のソフビ。カラメルがかかった黄色いプリンの体" onerror="this.parentElement.classList.add('empty')">
         <figcaption>プリン神</figcaption>
       </figure>
-      <figure class="g-item">
+      <figure class="g-item" data-photos="jelly2.png jelly3.png jelly4.png jelly5.png">
         <img src="gallery4.png" alt="ゼリー神のソフビ。透き通った緑色のゼリーの体" onerror="this.parentElement.classList.add('empty')">
         <figcaption>ゼリー神</figcaption>
       </figure>
-      <figure class="g-item">
+      <figure class="g-item" data-photos="mimi2.png mimi3.png mimi4.png mimi5.png">
         <img src="gallery5.png" alt="Mimi Twinsのソフビ。猫耳のメイドのシエルと、ウサ耳のナースのノエル。両脇にカップケーキ神が並ぶ" onerror="this.parentElement.classList.add('empty')">
         <figcaption>Mimi Twins</figcaption>
       </figure>
-      <figure class="g-item">
-        <img src="gallery6.jpg" alt="作品画像6" onerror="this.parentElement.classList.add('empty')">
+      <figure class="g-item" data-photos="event2.png event3.png event4.png event5.png">
+        <img src="gallery6.png" alt="イベントの様子" onerror="this.parentElement.classList.add('empty')">
         <figcaption>イベントの様子</figcaption>
       </figure>
     </div>
@@ -420,6 +464,105 @@
   <img src="logo.png" alt="MORUMARK TOYS" style="width:180px; height:auto;">
   <p>© モルマーク MORUMARK TOYS</p>
 </footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="写真ビューア">
+  <div class="viewer-box">
+    <button class="viewer-close" id="vClose" aria-label="閉じる">×</button>
+    <button class="viewer-btn prev" id="vPrev" aria-label="前の写真">‹</button>
+    <img id="vImg" src="" alt="">
+    <button class="viewer-btn next" id="vNext" aria-label="次の写真">›</button>
+    <p class="viewer-title" id="vTitle"></p>
+    <p class="viewer-count" id="vCount"></p>
+    <div class="dots" id="vDots"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var viewer = document.getElementById('viewer');
+  var vImg = document.getElementById('vImg');
+  var vTitle = document.getElementById('vTitle');
+  var vCount = document.getElementById('vCount');
+  var vDots = document.getElementById('vDots');
+  var vPrev = document.getElementById('vPrev');
+  var vNext = document.getElementById('vNext');
+  var photos = [], index = 0, title = '', alt = '';
+
+  // 画像が本当にあるか確かめる（ないものはとばす）
+  function check(src) {
+    return new Promise(function (resolve) {
+      var im = new Image();
+      im.onload = function () { resolve(src); };
+      im.onerror = function () { resolve(null); };
+      im.src = src;
+    });
+  }
+
+  function show() {
+    vImg.src = photos[index];
+    vImg.alt = index === 0 ? alt : title + 'の写真 ' + (index + 1);
+    vTitle.textContent = title;
+    vCount.textContent = photos.length > 1 ? (index + 1) + ' / ' + photos.length : '';
+    vPrev.hidden = vNext.hidden = photos.length < 2;
+    vDots.innerHTML = '';
+    if (photos.length > 1) {
+      photos.forEach(function (_, i) {
+        var d = document.createElement('span');
+        if (i === index) d.className = 'on';
+        vDots.appendChild(d);
+      });
+    }
+  }
+
+  function move(step) {
+    index = (index + step + photos.length) % photos.length;
+    show();
+  }
+
+  function close() {
+    viewer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.g-item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      if (item.classList.contains('empty')) return;
+      var main = item.querySelector('img');
+      var extra = (item.dataset.photos || '').split(/\s+/).filter(Boolean);
+      title = item.querySelector('figcaption').textContent;
+      alt = main.alt;
+      Promise.all(extra.map(check)).then(function (found) {
+        photos = [main.getAttribute('src')].concat(found.filter(Boolean));
+        index = 0;
+        show();
+        viewer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+  });
+
+  vPrev.addEventListener('click', function (e) { e.stopPropagation(); move(-1); });
+  vNext.addEventListener('click', function (e) { e.stopPropagation(); move(1); });
+  document.getElementById('vClose').addEventListener('click', close);
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') move(-1);
+    if (e.key === 'ArrowRight') move(1);
+  });
+
+  // スマホのスワイプ
+  var startX = null;
+  vImg.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; });
+  vImg.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40 && photos.length > 1) move(dx < 0 ? 1 : -1);
+    startX = null;
+  });
+})();
+</script>
 
 </body>
 </html>
