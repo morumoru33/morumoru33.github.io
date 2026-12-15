@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MORUMARK TOYS｜ソフビ作家のポートフォリオ</title>
 <meta name="description" content="ソフビ作家モルマークのポートフォリオ。カヌレ神シリーズ（Pudding Monsters）など、日常のお供になるソフビを制作しています。">
@@ -189,6 +190,18 @@
   .dots { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
   .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
   .dots span.on { background: var(--pink-deep); }
+
+  /* スクロールで現れる動き */
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  html.js .reveal.show { opacity: 1; transform: none; }
+  html.js .g-item.reveal.show:not(.empty):hover { transform: translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal { opacity: 1; transform: none; transition: none; }
+  }
 
   /* 制作過程 */
   .steps {
@@ -551,6 +564,36 @@
     if (Math.abs(dx) > 40 && photos.length > 1) move(dx < 0 ? 1 : -1);
     startX = null;
   });
+})();
+</script>
+
+<script>
+// スクロールで現れる動き
+(function () {
+  var targets = document.querySelectorAll(
+    'main h2, main .h2-en, main .hint, main .text, .card, .chara, .g-item, .steps, .stat, .year, .links'
+  );
+  if (!('IntersectionObserver' in window)) return;
+  targets.forEach(function (el) {
+    el.classList.add('reveal');
+    // 同じ並びの中で少しずつ遅らせる
+    var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) {
+      return c.classList.contains('reveal');
+    });
+    var i = siblings.indexOf(el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 0.1 + 's';
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add('show');
+      io.unobserve(el);
+      // 表示が終わったら遅れを消す（ホバーの動きを軽くするため）
+      setTimeout(function () { el.style.transitionDelay = ''; }, 1400);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  targets.forEach(function (el) { io.observe(el); });
 })();
 </script>
 
